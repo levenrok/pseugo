@@ -1,0 +1,24 @@
+name: Run Linter
+on: ["push", "pull_request"]
+env:
+  GO_VERSION: 1.27.4
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v7
+
+    - name: Setup Go
+      uses: actions/setup-go@v7
+      with:
+        go-version: ${{ env.GO_VERSION }}
+
+    - name: Run go vet
+      run: "go vet ./..."
+
+    - name: Run staticcheck
+      uses: dominikh/staticcheck-action@v1
+      with:
+        install-go: false
+        cache-key: ${{ env.GO_VERSION }}
