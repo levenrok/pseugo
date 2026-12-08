@@ -5,9 +5,15 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
+	"runtime/debug"
 )
 
-const VERSION = 0.1
+const (
+	NAME    = "PseuGo"
+	APPNAME = "psgo"
+	VERSION = 0.1
+)
 
 func main() {
 	version := flag.Bool("version", false, "Display interpreter version information.")
@@ -20,7 +26,27 @@ func main() {
 
 	flag.Parse()
 
+	info, ok := debug.ReadBuildInfo()
+	var date, revision string
+	if ok {
+		for _, setting := range info.Settings {
+			switch setting.Key {
+			case "vcs.revision":
+				revision = fmt.Sprintf("%.9s", setting.Value)
+			case "vcs.time":
+				date = fmt.Sprintf("%.10s", setting.Value)
+			}
+		}
+	}
+
 	if *version {
-		fmt.Println("psgo (PseuGo) ", VERSION)
+		fmt.Printf("%s (%s) %v [%s/%s]\n",
+			APPNAME,
+			NAME,
+			VERSION,
+			runtime.GOOS,
+			runtime.GOARCH)
+		fmt.Printf("Revision %s\n", revision)
+		fmt.Printf("Compiled at %s (%s)\n", date, info.GoVersion)
 	}
 }
