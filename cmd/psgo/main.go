@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"runtime"
 	"runtime/debug"
+
+	"github.com/levenrok/pseugo/lexer"
 )
 
 const (
@@ -48,5 +50,11 @@ func main() {
 			runtime.GOARCH)
 		fmt.Printf("Revision %s\n", revision)
 		fmt.Printf("Compiled at %s (%s)\n", date, info.GoVersion)
+		os.Exit(0)
+	}
+
+	fileName := flag.Arg(0)
+	if !lexer.Verify(fileName) {
+		os.Exit(1)
 	}
 }
