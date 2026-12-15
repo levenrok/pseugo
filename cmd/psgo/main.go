@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"flag"
 	"fmt"
 	"os"
@@ -8,6 +9,7 @@ import (
 	"runtime"
 	"runtime/debug"
 
+	"github.com/levenrok/pseugo/diag"
 	"github.com/levenrok/pseugo/lexer"
 )
 
@@ -55,6 +57,18 @@ func main() {
 
 	fileName := flag.Arg(0)
 	if !lexer.Verify(fileName) {
+		os.Exit(1)
+	}
+
+	_, err := os.Stat(fileName)
+	if err != nil {
+		if errors.Is(err, os.ErrNotExist) {
+			diag.Print(diag.Diagnostic{
+				Error:    diag.ErrNoExist,
+				Filename: fileName,
+			})
+		}
+
 		os.Exit(1)
 	}
 }
