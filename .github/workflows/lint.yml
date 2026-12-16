@@ -2,9 +2,6 @@ name: Run Linter
 
 on: [push, pull_request]
 
-env:
-  GO_VERSION: 1.27.4
-
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -15,7 +12,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v7
         with:
-          go-version: ${{ env.GO_VERSION }}
+          go-version-file: "go.mod"
 
       - name: Install Dependencies
         run: go mod download
